@@ -222,7 +222,7 @@ document.addEventListener("DOMContentLoaded", () => {
     
     const total = calculateTotal();
     message += `\n*TOTAL: ${formatPrice(total)}*\n`;
-    if (total >= 60) message += `✅ *FRETE GRÁTIS*\n`;
+    // REMOVIDO: Linha do frete grátis
     
     message += `\n*Pagamento:* ${clientData.payment}\n`;
     if (clientData.payment === 'Dinheiro' && clientData.change) {
@@ -351,66 +351,6 @@ document.addEventListener("DOMContentLoaded", () => {
     </div>
   `;
   document.body.appendChild(cartModal);
-
-  // Modal de dados do cliente (APENAS APARECE QUANDO PRECISA)
-  const dataModal = document.createElement('div');
-  dataModal.className = 'data-modal';
-  dataModal.id = 'dataModal';
-  dataModal.innerHTML = `
-    <div class="data-modal-content">
-      <div class="data-modal-header">
-        <h3><i class="fas fa-user"></i> Dados para Entrega</h3>
-      </div>
-      <div class="data-modal-body">
-        <form id="clientForm">
-          <div class="data-form-group">
-            <label>Nome completo *</label>
-            <input type="text" id="clientName" placeholder="Seu nome">
-            <div class="error-text">Por favor, digite seu nome</div>
-          </div>
-          
-          <div class="data-form-group">
-            <label>Endereço completo *</label>
-            <input type="text" id="clientAddress" placeholder="Rua, número, bairro">
-            <div class="error-text">Por favor, digite o endereço</div>
-          </div>
-          
-          <div class="data-form-group">
-            <label>Telefone *</label>
-            <input type="tel" id="clientPhone" placeholder="(81) 99999-9999">
-            <div class="error-text">Digite um telefone válido</div>
-          </div>
-          
-          <div class="data-form-group">
-            <label>Forma de pagamento *</label>
-            <div class="payment-options">
-              <div class="payment-option" data-value="Dinheiro">💵 Dinheiro</div>
-              <div class="payment-option" data-value="Cartão de Crédito">💳 Cartão</div>
-              <div class="payment-option" data-value="PIX">📱 PIX</div>
-            </div>
-            <div id="changeField" class="change-field">
-              <label style="margin-top:10px; display:block;">Troco para quanto?</label>
-              <input type="text" id="changeFor" placeholder="R$ 50,00">
-            </div>
-          </div>
-          
-          <div class="data-form-group">
-            <label>Observações do pedido</label>
-            <textarea id="orderNotes" placeholder="Sem cebola, ponto da massa, etc..."></textarea>
-          </div>
-        </form>
-      </div>
-      <div class="data-modal-footer">
-        <button class="data-modal-btn back" onclick="app.closeDataForm()">
-          <i class="fas fa-arrow-left"></i> Voltar
-        </button>
-        <button class="data-modal-btn send" onclick="app.sendToWhatsApp()">
-          <i class="fab fa-whatsapp"></i> Enviar Pedido
-        </button>
-      </div>
-    </div>
-  `;
-  document.body.appendChild(dataModal);
 
   // Configurar eventos
   function setupEvents() {
